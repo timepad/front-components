@@ -1,5 +1,6 @@
 import React from 'react';
 import {Meta} from '@storybook/react/types-6-0';
+import Russian from '@uppy/locales/lib/ru_RU.js';
 import 'css/bundle.less';
 
 import {FileUploader} from './FileUploader';
@@ -33,6 +34,7 @@ const createBaseUppyOptions = (
 ): Record<string, unknown> => {
     return {
         autoProceed,
+        locale: Russian,
         restrictions: {
             maxNumberOfFiles,
             allowedFileTypes,
@@ -408,7 +410,7 @@ export const ImageCrop: IStorybookComponent = () => {
             <FileUploader
                 driver={driver}
                 uploadMode="manual"
-                note='Выберите изображение и нажмите "Edit" для обрезки перед загрузкой'
+                note='Выберите изображение и нажмите "Редактировать файл" для обрезки перед загрузкой'
                 uploadButtonText="Загрузить изображение"
             />
         </FileUploaderStoryFrame>

@@ -146,7 +146,7 @@ export interface IUppyLike {
 export interface ICreateUppyFileUploaderIntegrationOptions {
     /** Готовый Uppy-инстанс из проекта. */
     uppy?: IUppyLike;
-    /** Опции для создания Uppy, если `uppy` и `createUppy` не переданы. */
+    /** Опции для создания Uppy, включая `locale`. Используются, если `uppy` и `createUppy` не переданы. */
     uppyOptions?: Record<string, unknown>;
     /** Фабрика Uppy-инстанса из проекта. */
     createUppy?: () => IUppyLike;
@@ -783,10 +783,14 @@ const createUppyInstance = (options: ICreateUppyInstanceOptions): IUppyLike => {
  *
  * Если проект уже управляет Uppy-инстансом сам, передайте `uppy` или `createUppy`.
  * Если нет, helper создаст Uppy из `uppyOptions`.
+ * Язык задается через `uppyOptions.locale`; для готового инстанса настройте `locale` при его создании.
+ * Языковой пакет `@uppy/locales` устанавливается и импортируется в проекте-потребителе.
  *
  * @example
+ * import Russian from '@uppy/locales/lib/ru_RU.js';
+ *
  * const integration = createUppyFileUploaderIntegration({
- *     uppyOptions: {autoProceed: false},
+ *     uppyOptions: {autoProceed: false, locale: Russian},
  *     driverOptions: {imageEditor: false},
  * });
  *

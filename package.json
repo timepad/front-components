@@ -44,6 +44,7 @@
     "@uppy/core": "^5.2.0",
     "@uppy/dashboard": "^5.1.1",
     "@uppy/image-editor": "^4.2.0",
+    "@uppy/locales": "5.1.1",
     "@uppy/react": "^5.2.0",
     "autoprefixer": "^10.4.27",
     "chromatic": "5.9.2",
