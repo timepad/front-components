@@ -14,6 +14,7 @@ export * from './components/logo';
 export {OldLogo as OldLogoComponent} from './components/oldlogo';
 export * from './components/dropdown';
 export * from './components/list';
+export * from './components/label/Label';
 export * from './components/loader';
 export * from './components/banner';
 export * from './components/tooltip';
